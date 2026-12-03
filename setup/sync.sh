@@ -1,14 +1,20 @@
 #!/usr/bin/env bash
-# Guarded sync of canonical SOUL.md files into Orca bot folders.
+# Guarded sync of canonical SOUL.md files and OWNER.md into Orca bot folders.
 # Never overwrites a file that changed locally since the last recorded apply.
+#   check  report only
+#   apply  copy files that are missing or still match the last applied version
+#   adopt  start tracking files with no manifest row; an edited file stays a conflict on the next apply
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-ROLES=(captain reviewer experience issues)
+ROLES=(coordinator reviewer)
+# Optional: map a role to a differently named bot folder, one `role=folder` per line.
+FOLDERS="${ORCA_BOTS_FOLDERS:-$HOME/.config/orca-bots/folders}"
 DST="${ORCA_BOTS_DIR:-$HOME/.orca/bots}"
 STATE="${ORCA_BOTS_STATE:-$HOME/.local/state/orca-bots}"
 DB="$STATE/manifest.tsv"
 MODE="${1:-check}"
+OWNER_SRC="${ORCA_BOTS_OWNER:-$HOME/.config/orca-bots/OWNER.md}"
 
 case "$MODE" in
   check|apply|adopt) ;;
@@ -29,56 +35,69 @@ record() {
 }
 
 fail=0
-for role in "${ROLES[@]}"; do
-  f="$ROOT/roles/$role/SOUL.md"
-  target="$DST/$role/SOUL.md"
-  sh="$(hash "$f")"
+
+sync_file() {
+  local src="$1" target="$2" label="$3" sh th prev_src="" prev_applied=""
+  sh="$(hash "$src")"
 
   if [[ ! -e "$target" ]]; then
     if [[ "$MODE" == apply ]]; then
-      mkdir -p "$(dirname "$target")"
-      cp "$f" "$target"
+      cp "$src" "$target"
       record "$target" "$sh" "$sh"
-      echo "created  $role"
-    else
-      echo "missing  $role"
+      echo "created  $label"
+    elif [[ "$MODE" == check ]]; then
+      echo "missing  $label"
       fail=1
     fi
-    continue
+    return
   fi
 
   th="$(hash "$target")"
-  if [[ "$MODE" == adopt ]]; then
-    record "$target" "$sh" "$th"
-    echo "adopted  $role"
-    continue
-  fi
-
-  prev_src="" prev_applied=""
   IFS=$'\t' read -r prev_src prev_applied < <(state "$target") || true
 
+  if [[ "$MODE" == adopt ]]; then
+    if [[ -z "$prev_src" ]]; then
+      record "$target" "$sh" "$sh"
+      echo "adopted  $label"
+    else
+      echo "tracked  $label"
+    fi
+    return
+  fi
+
   if [[ -z "$prev_src" ]]; then
-    echo "unmanaged  $role (run: sync.sh adopt)"
+    echo "unmanaged  $label (run: sync.sh adopt)"
     fail=1
-  elif cmp -s "$f" "$target"; then
+  elif cmp -s "$src" "$target"; then
     record "$target" "$sh" "$th"
-    echo "ok       $role"
+    echo "ok       $label"
   elif [[ "$prev_applied" == "$th" ]]; then
     if [[ "$MODE" == apply ]]; then
-      cp "$f" "$target"
+      cp "$src" "$target"
       record "$target" "$sh" "$sh"
-      echo "updated  $role"
+      echo "updated  $label"
     else
-      echo "update available  $role"
+      echo "update available  $label"
       fail=1
     fi
   else
-    echo "CONFLICT $role (local edit kept, not overwritten)" >&2
+    echo "CONFLICT $label (local edit kept, not overwritten)" >&2
     if [[ "$MODE" == apply ]]; then
-      cp "$target" "$target.orca-bots.conflict" 2>/dev/null || true
+      cp "$src" "$target.orca-bots.conflict"
     fi
     fail=1
   fi
+}
+
+for role in "${ROLES[@]}"; do
+  folder="$role"
+  if [[ -f "$FOLDERS" ]]; then m="$(awk -F= -v r="$role" '$1==r {print $2; exit}' "$FOLDERS")"; [[ -n "$m" ]] && folder="$m"; fi
+  if [[ ! -d "$DST/$folder" ]]; then
+    echo "skip     $role (no bot folder $folder: create the bot first)"
+    continue
+  fi
+  sync_file "$ROOT/roles/$role/SOUL.md" "$DST/$folder/SOUL.md" "$role SOUL.md"
+  if [[ -f "$OWNER_SRC" ]]; then sync_file "$OWNER_SRC" "$DST/$folder/OWNER.md" "$role OWNER.md"; fi
 done
 
 exit "$fail"
