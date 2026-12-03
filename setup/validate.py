@@ -18,8 +18,6 @@ required = [
     "templates/AGENTS.fragment.md",
     "roles/coordinator/SOUL.md",
     "roles/reviewer/SOUL.md",
-    "assets/avatars/coordinator.png",
-    "assets/avatars/reviewer.png",
 ]
 skills_expected = {"review", "code-quality", "ui-check", "work", "voice", "onboard", "learn", "setup-bots"}
 for rel in required:
@@ -80,9 +78,9 @@ if (ROOT / "repos").exists():
 
 secret = re.compile(r"(gh[pousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|xox[baprs]-|AKIA[0-9A-Z]{16})")
 stale = re.compile(r"orca-agents|\boa-[a-z-]+")
-owner_specific = re.compile(r"jdflament", re.I)
-# Bot display names belong in README, setup and automations, never in what agents produce.
+owner_specific = re.compile(r"jdflament|\bJD\b", re.I)
 bot_names = re.compile(r"\b(Red|Blue)\b")
+theme_words = re.compile(r"trainer|rival|\bgym\b|pok.mon|showdown", re.I)
 absolute = re.compile(r"(/Users/[^/\s]+|[A-Za-z]:\\Users\\)")
 for path in ROOT.rglob("*"):
     if path.is_file() and path.suffix in {".md", ".sh", ".yml", ".py"}:
@@ -93,7 +91,9 @@ for path in ROOT.rglob("*"):
                 errors.append(f"{path.relative_to(ROOT)}:{n}: stale project or skill name")
             if path.relative_to(ROOT).parts[0] in {"roles", "skills", "templates"} and owner_specific.search(line):
                 errors.append(f"{path.relative_to(ROOT)}:{n}: owner- or company-specific name")
-            if path.relative_to(ROOT).parts[0] in {"roles", "templates"} and bot_names.search(line):
+            if path.name != "validate.py" and theme_words.search(line):
+                errors.append(f"{path.relative_to(ROOT)}:{n}: theme word")
+            if path.name != "validate.py" and bot_names.search(line):
                 errors.append(f"{path.relative_to(ROOT)}:{n}: bot display name; use coordinator or reviewer")
             if path.name != "validate.py" and absolute.search(line):
                 errors.append(f"{path.relative_to(ROOT)}:{n}: private absolute path")

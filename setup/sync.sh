@@ -7,8 +7,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-# role:default bot folder. Red is the coordinator, Blue the reviewer.
-ROLES=(coordinator:red reviewer:blue)
+ROLES=(coordinator reviewer)
 # Optional: map a role to a differently named bot folder, one `role=folder` per line.
 FOLDERS="${ORCA_BOTS_FOLDERS:-$HOME/.config/orca-bots/folders}"
 DST="${ORCA_BOTS_DIR:-$HOME/.orca/bots}"
@@ -90,9 +89,8 @@ sync_file() {
   fi
 }
 
-for entry in "${ROLES[@]}"; do
-  role="${entry%%:*}"
-  folder="${entry#*:}"
+for role in "${ROLES[@]}"; do
+  folder="$role"
   if [[ -f "$FOLDERS" ]]; then m="$(awk -F= -v r="$role" '$1==r {print $2; exit}' "$FOLDERS")"; [[ -n "$m" ]] && folder="$m"; fi
   if [[ ! -d "$DST/$folder" ]]; then
     echo "skip     $role (no bot folder $folder: create the bot first)"

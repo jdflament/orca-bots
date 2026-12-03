@@ -60,4 +60,4 @@ bash "$ROOT/setup/sync.sh" adopt >/dev/null 2>&1 || true
 bash "$ROOT/setup/sync.sh" apply || true
 
 echo
-echo "Done. Blue missing? In Red's chat: 'create the reviewer bot'."
+echo "Done. Reviewer bot missing? In the coordinator's chat: 'create the reviewer bot'."

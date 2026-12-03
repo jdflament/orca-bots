@@ -1,6 +1,6 @@
 # Automations
 
-Optional. Create disabled, inspect, run once, then enable. Every automation wakes Red, so you keep one chat. Red creates these per project after `onboard`, with the owner's go.
+Optional. Create disabled, inspect, run once, then enable. Every automation wakes the coordinator, so you keep one chat. The coordinator creates these per project after `onboard`, with the owner's go.
 
 ```bash
 ORCA=/Applications/Orca.app/Contents/Resources/bin/orca
@@ -10,9 +10,9 @@ REPO=owner/repo   # scope with in=owner/repo
 ## PR opened
 
 ```bash
-$ORCA automations create --name "Red: PR opened" --bot Red \
+$ORCA automations create --name "Coordinator: PR opened" --bot "<coordinator name>" \
   --on "github.pull_request_opened in=$REPO" --runs-in chat --results-to none \
-  --prompt "A PR opened. If a worker owns it, ask Blue to gate it. Report only if the owner must act." \
+  --prompt "A PR opened. If a worker owns it, ask the reviewer to gate it. Report only if the owner must act." \
   --disabled --json
 ```
 
@@ -21,7 +21,7 @@ $ORCA automations create --name "Red: PR opened" --bot Red \
 The precheck exits non-zero (skip, no tokens) when there is nothing to do.
 
 ```bash
-$ORCA automations create --name "Red: queue sweep" --bot Red \
+$ORCA automations create --name "Coordinator: queue sweep" --bot "<coordinator name>" \
   --trigger "0 */2 * * *" --runs-in chat --results-to none \
   --precheck "test \"\$(gh pr list --repo $REPO --json number --jq length)\" -gt 0" \
   --prompt "Sweep: red CI, conflicts, green PRs to merge under the standing authorization, stalled workers. Hand each to its worker; stay silent if nothing changed." \
