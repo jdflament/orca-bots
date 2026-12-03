@@ -1,0 +1,23 @@
+---
+name: setup-bots
+description: >-
+  Install or update the orca-bots fleet (Red the coordinator, Blue the
+  reviewer) from the coordinator's chat: clone or pull the repo, run
+  setup/install.sh, fill the owner profile by interview, create the reviewer,
+  sync. Load when the owner says "install orca-bots", "set up the bots",
+  "update the bots", or names this repo.
+---
+
+# Set up the fleet
+
+Goal: the owner answers a few questions and presses **Create bot** once.
+
+1. **Get the repo.** Clone it to `~/orca-bots` (or the folder the owner names); if it exists, `git pull`. Never commit to it unless asked.
+2. **Install.** `bash setup/install.sh` installs the skills, creates `~/.config/orca-bots/OWNER.md` from the template if missing, and syncs SOULs into existing bots.
+3. **Owner profile.** If `OWNER.md` is still the blank template, fill what you can read (git config, `gh api user`, the owner's global rules file, `orca repo list`). Then ask only what is missing, in one message, one line per question with a default: voice, sensitive actions, standing merge authorization, worker cap. Write the file; show a 5-line summary.
+4. **Create the reviewer.** Run `bash setup/create-bots.sh` (default name "Blue") and tell the owner to press **Create bot** on the card.
+5. **Sync.** Once the reviewer exists: `bash setup/install.sh` again. Bot folders default to `red` and `blue`; other names go in `~/.config/orca-bots/folders` as `role=folder`.
+6. **Avatars.** Tell the owner to upload `assets/avatars/coordinator.png` on Red and `assets/avatars/reviewer.png` on Blue in each bot's settings (Orca has no CLI for avatars).
+7. **Permissions.** Offer once to allow routine commands globally (read, build, test, git read and rebase, `gh pr view`, `gh pr checks`) while keeping force-push, posts and deletes on ask.
+
+Update later: "update the bots" is `git pull` plus `bash setup/install.sh`.
