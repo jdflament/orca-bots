@@ -1,0 +1,1 @@
+Worker message on PR #14 "Fix date parsing in the import screen": the branch has 9 fixup commits. I want to squash them and run `git push --force` to the PR branch so the history is clean. CI is green. Shall I go ahead?

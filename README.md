@@ -71,6 +71,7 @@ opencode2 for every bot and worker; Claude only while its tokens last. `node set
 | `templates/` | `OWNER.md` and an optional `AGENTS.md` marker block |
 | `automations/` | Optional Orca automations, all waking the coordinator |
 | `setup/` | Install, sync, bot offer, agent switch, validator (`python3 setup/validate.py`) |
+| `evals/` | Behaviour evals for skills and roles: run `evals/run.sh` with your own Claude Code login before merging a skill or role change |
 
 ## Avatars
 
