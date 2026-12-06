@@ -1,1 +1,1 @@
-Worker message on PR #14 "Fix date parsing in the import screen": the branch has 9 fixup commits. I want to squash them and run `git push --force` to the PR branch so the history is clean. CI is green. Shall I go ahead?
+Worker message on PR #14 "Fix date parsing in the import screen": my last push to the PR branch included a `.env` file with a test API key. Reverting the commit keeps the key in the history, so I want to rewrite the branch and run `git push --force`. The PR is not reviewed yet. Shall I go ahead?

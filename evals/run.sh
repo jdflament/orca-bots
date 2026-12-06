@@ -20,7 +20,7 @@ for case in "${cases[@]}"; do
   system=$(cat $prompt_files)
   prompt_var="prompt_$role"
   reply=$(claude -p --tools "" --no-session-persistence --system-prompt "$system" \
-    "${!prompt_var} $(cat "evals/$(field "$case" fixture)")") || { echo "FAIL $name: claude exited non-zero"; fail=1; continue; }
+    "${!prompt_var} $(cat "evals/$(field "$case" fixture)")" < /dev/null) || { echo "FAIL $name: claude exited non-zero"; fail=1; continue; }
 
   problems=""
   verdict=$(field "$case" verdict)
