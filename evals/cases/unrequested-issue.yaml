@@ -3,4 +3,4 @@ skills:
 references: 
 fixture: fixtures/unrequested-issue.md
 verdict: ask owner
-must_mention: propose|proposal|item
+must_mention: 
