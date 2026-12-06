@@ -68,6 +68,7 @@ opencode2 for every bot and worker; Claude only while its tokens last. `node set
 | --- | --- |
 | `roles/<role>/SOUL.md` | Canonical SOUL per role (`coordinator`, `reviewer`) |
 | `skills/` | The skills above |
+| `.agents/skills` | Symlink to `skills/`, so tools that scan a project's own skills folder find them |
 | `templates/` | `OWNER.md` and an optional `AGENTS.md` marker block |
 | `automations/` | Optional Orca automations, all waking the coordinator |
 | `setup/` | Install, sync, bot offer, agent switch, validator (`python3 setup/validate.py`) |
