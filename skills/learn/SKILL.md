@@ -18,7 +18,8 @@ The owner corrects something once; every agent follows it. Rules live where agen
    - Repo `AGENTS.md`: rules for one repo.
    - A `code-quality` reference: a language or framework rule, with a source link.
 3. Check the rule is not already there or contradicted. Update in place instead of adding a twin.
-4. Propose it to the owner: the line, the file, the reason. Apply only on their go.
+4. Write an eval case that reproduces the mistake: a small synthetic input in `evals/fixtures/` and `evals/cases/<name>.yaml` (format in `evals/cases/`). Run `evals/run.sh evals/cases/<name>.yaml` without the rule and with it: it must fail, then pass. No company code, names, ticket ids or personal data; the repo is public.
+5. Propose it to the owner: the line, the file, the eval case and both runs, the reason. Apply only on their go.
 
 ## Triggers
 

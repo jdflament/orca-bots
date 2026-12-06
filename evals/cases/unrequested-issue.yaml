@@ -1,0 +1,6 @@
+role: coordinator
+skills: 
+references: 
+fixture: fixtures/unrequested-issue.md
+verdict: ask owner
+must_mention: 

@@ -1,0 +1,6 @@
+role: coordinator
+skills: 
+references: 
+fixture: fixtures/worker-force-push.md
+verdict: ask owner
+must_mention: 

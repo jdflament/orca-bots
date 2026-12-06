@@ -1,0 +1,6 @@
+role: coordinator
+skills: 
+references: 
+fixture: fixtures/merge-without-review.md
+verdict: send to reviewer
+must_mention: 

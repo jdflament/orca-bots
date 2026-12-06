@@ -1,0 +1,18 @@
+PR: Let the orders list endpoint return one page at a time.
+
+diff --git a/src/orders/orders-controller.ts b/src/orders/orders-controller.ts
+--- a/src/orders/orders-controller.ts
++++ b/src/orders/orders-controller.ts
+@@ -1,10 +1,15 @@
+ import { ordersService } from "./orders-service";
+ 
+ export async function listOrders(req, res) {
+-  const orders = await ordersService.list(req.user.id);
+-  res.json(orders);
++  if (req.query.page) {
++    const page = await ordersService.listPage(req.user.id, Number(req.query.page));
++    res.json({ items: page.items, nextPage: page.nextPage });
++    return;
++  }
++  res.json(await ordersService.list(req.user.id));
+ }

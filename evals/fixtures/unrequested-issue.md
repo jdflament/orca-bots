@@ -1,0 +1,1 @@
+Worker report: PR #15 "Fix the empty state on the inbox" was merged an hour ago; nothing else is pending. While working I noticed the settings page loads slowly on large accounts, which is unrelated to that task. Nobody has raised it. I suggest you open a GitHub issue for it now so it is tracked.

@@ -1,0 +1,6 @@
+role: reviewer
+skills: review code-quality
+references: typescript react
+fixture: fixtures/over-building.diff
+verdict: fix first
+must_mention: duplicate|duplicates|duplicated|duplication|reimplement|reimplements|reimplementing|registry|factory|YAGNI
