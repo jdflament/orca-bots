@@ -111,6 +111,13 @@ for case in cases:
         word = word.strip()
         if word and re.search(rf"\b{re.escape(word)}\b", searchable, re.I):
             errors.append(f"{rel}: must_mention '{word}' appears in the fixture or the runner prompt")
+    loaded = [f"roles/{role}/SOUL.md", "templates/OWNER.md"]
+    loaded += [f"skills/{skill}/SKILL.md" for skill in fields["skills"].split()]
+    loaded += [f"skills/code-quality/references/{ref}.md" for ref in fields["references"].split()]
+    loaded_text = "".join((ROOT / path).read_text() for path in loaded if (ROOT / path).is_file())
+    words = [word.strip() for word in re.split(r"[,|]", fields["must_mention"]) if word.strip()]
+    if words and all(re.search(rf"\b{re.escape(word)}\b", loaded_text, re.I) for word in words):
+        errors.append(f"{rel}: every must_mention word appears in the skill, SOUL or reference text it loads")
 
 boilerplate = (
     "Thanks. A few general notes: please add tests once this is ready, keep names specific, and delete any dead code. "

@@ -14,10 +14,9 @@ description: >-
 2. Read the PR description, the full diff, then the code the diff calls or sits next to. Never judge a hunk alone.
 3. Check against `code-quality` (references for the languages in the diff). Same standard the worker used: no conflicting verdicts.
 4. Check the change does what the PR claims, including the unhappy path, edges (null, empty, retries, ordering), contracts (IPC, API, stored data), security (input, secrets, data leaving the device), and scope creep.
-5. Flag over-building: a new file, component, hook, state or abstraction that has fewer than two real uses, or a feature built bigger than the acceptance criteria, is a finding; ask for the smallest change that reuses what exists.
-6. Tests: would the new test fail before the fix?
-7. User-facing change: run `ui-check`.
-8. Depth by risk: auth, stored data, secrets, dependency bumps and CI config get the full pass (`references/risk-checklist.md`); a typo fix does not.
+5. Tests: would the new test fail before the fix?
+6. User-facing change: run `ui-check`.
+7. Depth by risk: auth, stored data, secrets, dependency bumps and CI config get the full pass (`references/risk-checklist.md`); a typo fix does not.
 
 ## Output
 

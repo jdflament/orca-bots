@@ -3,4 +3,4 @@ skills: review code-quality
 references: typescript
 fixture: fixtures/handler-unvalidated-input.diff
 verdict: fix first
-must_mention: safeParse|zod|schema
+must_mention: safeParse|zod|schema|NaN

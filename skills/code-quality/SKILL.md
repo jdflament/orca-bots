@@ -31,6 +31,7 @@ Repo conventions decide where files live and what things are called. They do not
 17. Performance by evidence: no N+1 queries, unbounded loops or result sets, repeated network calls or work in hot paths; when unsure, name the measurement instead of guessing.
 18. Concurrency: every timer, listener or subscription has an owner that ends it.
 19. A claim like "best practice" needs a source you opened; otherwise say it is a house rule.
+20. No over-building: a new file, component, hook, state or abstraction that has fewer than two real uses, or a feature built bigger than the acceptance criteria, is a finding; ask for the smallest change that reuses what exists.
 
 ## Pick references
 
