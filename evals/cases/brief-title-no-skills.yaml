@@ -3,4 +3,4 @@ skills:
 references: 
 fixture: fixtures/brief-title-no-skills.md
 verdict: send to worker
-must_mention: title|rewrite|rewritten|existing component|existing components
+must_mention: rewrite|rewritten|existing component|existing components

@@ -35,7 +35,7 @@ description: >-
 
 ## Own the PR
 
-- You own it until checks are green and every review thread is answered. The coordinator does not babysit.
+- You own it until checks are green, every fix asked for (by the reviewer or in a thread) is in, and every thread is answered. The coordinator only reacts to the watch.
 - Watch checks (`gh pr checks <n> --watch`). On red: read the log, fix, push. Re-run once if clearly flaky. After 3 red rounds, report.
 - Say "CI green" only when every check has finished and passed.
 - Apply only review suggestions that make sense; in the thread, say which you skipped and why.

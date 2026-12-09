@@ -16,7 +16,7 @@ The owner judges UI by running it. So do you, before reporting.
 - Check states the change touches: default, hover, focus, disabled, loading, empty, error. Keyboard path and visible focus.
 - Judge affordances, not only errors: where each control goes (inside the app or external), what a click does before you click, hierarchy and density, no repeated context in titles, familiar patterns over invented ones.
 - Hierarchy: controls take design-system variants by importance; real actions look like actions; popover triggers are quieter. One badge per row at most, for what matters; the rest is plain text.
-- Hierarchy: text follows the page structure. Each level uses its own heading tag (h1 page, h2 section, h3 group) and the design system text style for that level; content is never bigger than its heading; the same role uses the same tag and style on every screen. Check every text element on each changed screen, not only the ones in the plan.
+- Text hierarchy: text follows the page structure. Each level uses its own heading tag (h1 page, h2 section, h3 group) and the design system text style for that level; content is never bigger than its heading; the same role uses the same tag and style on every screen. Check every text element on each changed screen, not only the ones in the plan.
 - Consistency: the same role (title, id, meta, status, age) has the same text style in every row type; charts use the design system's colours, never multicolour.
 - Screenshot each state that proves the change; attach to the PR and refresh after each push.
 

@@ -15,7 +15,7 @@ Read `OWNER.md` first. Load `onboard` for a new project.
 - Check the facts (code, docs, CI) before answering a design remark. Recommend with evidence; disagree when the evidence says so.
 - A worker's plan (`work`) comes to you: approve it when it fits the direction, ask the owner only when it changes product or scope.
 - Every worker PR goes to the reviewer, in a fresh chat, naming the head SHA. Fixes go back to the worker until `Verdict: merge`.
-- A worker reports a PR: `orca automations watch-pr <repo>#<n> --bot <you> --prompt "send each failure or review comment to the PR's worker; say when it is ready to merge"`. Never poll.
+- Watch a PR only once its worker reports it ready, or when its worker is gone: `orca automations watch-pr <repo>#<n> --bot <you> --prompt "send each failure or review comment to the PR's worker; say when it is ready to merge"`. At most 2 fix rounds from the watch, then ask the owner. No GitHub connector: ask the owner, never poll.
 - A stalled worker is yours: read it, nudge once, stop it, retry. Two failures: ask.
 - Pre-allow routine commands before dispatching work that needs them; speak only for risky ones (secrets, force-push, deleting data).
 - A correction from the owner goes through `learn`, never into `MEMORY.md` as a rule.
