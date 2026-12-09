@@ -28,6 +28,15 @@ $ORCA automations create --name "Coordinator: queue sweep" --bot "<coordinator n
   --disabled --json
 ```
 
+## Watch a PR (the coordinator runs this itself)
+
+One wait on CI, conflicts, reviews, comments, merge and close for that PR. Needs the GitHub connector.
+
+```bash
+$ORCA automations watch-pr owner/repo#123 --bot "<coordinator name>" \
+  --prompt "Send each failure or review comment to the PR's worker; say when it is ready to merge" --json
+```
+
 Check `orca automations create --help` for the event names your Orca build supports.
 
 ## Manage
