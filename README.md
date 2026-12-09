@@ -56,7 +56,7 @@ bash ~/orca-bots/setup/install.sh        # again, once the reviewer bot exists
 
 Renamed bot folders go in `~/.config/orca-bots/folders` as `role=folder`. Names and avatars are set in each bot's settings and stay local.
 
-Update: tell the coordinator "update the bots". `setup/sync.sh` updates a bot's SOUL.md and OWNER.md only while the local copy still matches the last applied one; a locally edited file is kept and the new version is saved next to it as `*.orca-bots.conflict`. `install.sh` never overwrites a skill folder it did not install.
+Update: tell the coordinator "update the bots". `setup/sync.sh` updates a bot's SOUL.md and OWNER.md only while the local copy still matches the last applied one; a locally edited file is kept and the new version is saved next to it as `*.orca-bots.conflict`. It also copies every skill into each bot's `skills/` folder, where Orca lists them (links are not listed); a skill folder it did not copy is never overwritten. `install.sh` never overwrites a skill folder it did not install.
 
 ## Agent
 

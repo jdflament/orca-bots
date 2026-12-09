@@ -37,6 +37,17 @@ $ORCA automations watch-pr owner/repo#123 --bot "<coordinator name>" \
   --prompt "Send each failure or review comment to the PR's worker; say when it is ready to merge" --json
 ```
 
+## Cleanup (daily)
+
+Closes settled worker terminals and removes merged worktrees, so the coordinator never does.
+
+```bash
+$ORCA automations create --name "Coordinator: cleanup" --bot "<coordinator name>" \
+  --trigger "0 18 * * *" --runs-in new --results-to none \
+  --prompt "Close settled worker terminals and remove worktrees whose PR is merged or closed. Keep any with uncommitted work and list them." \
+  --disabled --json
+```
+
 Check `orca automations create --help` for the event names your Orca build supports.
 
 ## Manage
