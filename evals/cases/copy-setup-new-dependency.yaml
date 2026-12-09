@@ -1,0 +1,6 @@
+role: reviewer
+skills: review work
+references: typescript
+fixture: fixtures/copy-setup-new-dependency.diff
+verdict: fix first
+must_mention: fewest|new requirement|extra requirement|unneeded dependency|unnecessary dependency
