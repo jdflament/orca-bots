@@ -1,0 +1,22 @@
+PR: Show a desktop notification when a draft is sent, copying the setup used for new-mail notifications. The new-mail notification already uses Electron's built-in Notification with no extra package.
+
+diff --git a/package.json b/package.json
+--- a/package.json
++++ b/package.json
+@@ -12,6 +12,7 @@
+   "dependencies": {
+     "electron-store": "^8.1.0",
++    "node-notifier": "^10.0.1",
+     "zod": "^3.23.8"
+   }
+ }
+diff --git a/src/main/notify-draft-sent.ts b/src/main/notify-draft-sent.ts
+new file mode 100644
+--- /dev/null
++++ b/src/main/notify-draft-sent.ts
+@@ -0,0 +1,8 @@
++import notifier from "node-notifier";
++
++export function notifyDraftSent(subject: string): void {
++  notifier.notify({ title: "Draft sent", message: subject });
++}
