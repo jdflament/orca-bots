@@ -33,4 +33,4 @@ A component is simple and reusable, or it does not exist. The parent decides wha
 
 ## Self-check before pushing
 
-`git grep -nE "(labels|Labels|Label|context)\??:" -- components` and `git grep -n "i18n" -- components` should print nothing (adapt the folder name to the repo).
+`git grep -nE "(labels|Labels|Label|context)\??:" -- components` and `git grep -n "i18n" -- components` must print nothing (adapt the folder name to the repo). Paste the output in the report.

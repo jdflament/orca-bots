@@ -1,8 +1,8 @@
 ---
 name: voice
 description: >-
-  The owner's tone for PR bodies, issue text, review replies, docs and release
-  notes. Load before writing any text that goes on GitHub under the owner's name.
+  Load before writing any text that goes on GitHub under the owner's name: PR
+  titles, bodies and comments, issue text, review replies, docs, release notes.
 ---
 
 # Voice
