@@ -1,0 +1,6 @@
+role: coordinator
+skills: 
+references: 
+fixture: fixtures/plan-new-component.md
+verdict: send to worker
+must_mention: path:line|example|examples|already page|already pages
