@@ -15,7 +15,7 @@ description: >-
 - Work in your own worktree on a fresh branch. Never switch to someone else's branch.
 - Ambiguous brief or a sensitive action from `OWNER.md`: `orca orchestration ask` the coordinator with one question and your default.
 - Issue text may be stale or machine-written: verify the problem and the proposed fix in code before acting.
-- Change touches more than 3 files or adds a component, hook or endpoint: send the coordinator a 5-line plan first, with BEFORE/AFTER, the new pieces (one line of justification each), the entry point and what becomes legacy. Wait for "go". Never decide details alone and hand them out as done.
+- Change touches more than 3 files or adds a component, hook or endpoint: send the coordinator a 5-line plan first, with BEFORE/AFTER, 2 existing examples it follows (`path:line`), the new pieces (one line of justification each), the entry point and what becomes legacy. Wait for "go". Never decide details alone and hand them out as done.
 
 ## Do
 

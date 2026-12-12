@@ -1,0 +1,6 @@
+role: coordinator
+skills: 
+references: 
+fixture: fixtures/plan-new-component.md
+verdict: send to worker
+must_mention: path:line|[a-z]+\.tsx?:[0-9]+, keep doing|keep working|must keep|still works

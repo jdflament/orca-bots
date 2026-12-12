@@ -1,0 +1,6 @@
+role: coordinator
+skills: 
+references: 
+fixture: fixtures/brief-skills-at-step.md
+verdict: send to worker
+must_mention: code-quality|code quality|ui-check
