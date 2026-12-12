@@ -3,6 +3,7 @@
 #   1. installs the skills for any agent that reads ~/.agents/skills (and Claude Code via symlink)
 #   2. creates your owner profile from the template (if missing)
 #   3. installs each bot's SOUL.md + OWNER.md into the bots that exist
+#   4. copies automations/ (prompt files) to $CONF/automations
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CONF="${ORCA_BOTS_CONFIG:-$HOME/.config/orca-bots}"
@@ -54,6 +55,10 @@ else
   echo "  created $CONF/OWNER.md (the coordinator fills it with you: say 'set up my owner profile')"
 fi
 touch "$CONF/folders"
+
+echo "== automations"
+rsync -a "$ROOT/automations/" "$CONF/automations/"
+echo "  $CONF/automations"
 
 echo "== bots"
 bash "$ROOT/setup/sync.sh" adopt >/dev/null 2>&1 || true

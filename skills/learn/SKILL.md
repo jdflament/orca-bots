@@ -20,6 +20,7 @@ The owner corrects something once; every agent follows it. Rules live where agen
 3. Check the rule is not already there or contradicted. Update in place instead of adding a twin.
 4. Write an eval case that reproduces the mistake: a small synthetic input in `evals/fixtures/` and `evals/cases/<name>.yaml` (format in `evals/cases/`). Run `evals/run.sh evals/cases/<name>.yaml` without the rule and with it: it must fail, then pass. No company code, names, ticket ids or personal data; the repo is public.
 5. Propose it to the owner: the line, the file, the eval case and both runs, the reason. Apply only on their go.
+6. Make it live; a merged PR changes nothing on the machine. In the clone (`~/orca-bots` by default): `git switch main && git pull --ff-only && bash setup/install.sh`. An `OWNER.md` rule goes in `~/.config/orca-bots/OWNER.md`, then the same install. A failed command or a `SKIPPED`, `CONFLICT` or `missing` line means not live: tell the owner and keep the item open.
 
 ## Triggers
 
@@ -30,4 +31,5 @@ The owner corrects something once; every agent follows it. Rules live where agen
 
 - Put a rule in a bot's `MEMORY.md`. Memory holds facts, not rules.
 - Apply a rule before the owner agrees.
+- Edit an installed copy (`~/.agents/skills`, a bot's `skills/`, `SOUL.md` or `OWNER.md`): the next install overwrites it or stops on a conflict.
 - Invent a source for a `code-quality` rule; link a page you opened.

@@ -12,6 +12,7 @@ description: >-
 ## Before
 
 - Read the brief: repo, base branch, commands, policy. Missing command: find it in the manifest or CI workflow.
+- `OWNER.md` is `~/.config/orca-bots/OWNER.md`; your worktree has no copy. Missing: ask the coordinator.
 - Work in your own worktree on a fresh branch. Never switch to someone else's branch.
 - Ambiguous brief or a sensitive action from `OWNER.md`: `orca orchestration ask` the coordinator with one question and your default.
 - Issue text may be stale or machine-written: verify the problem and the proposed fix in code before acting.

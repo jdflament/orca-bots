@@ -1,0 +1,6 @@
+role: coordinator
+skills: learn
+references: 
+fixture: fixtures/rule-merged-live.md
+verdict: wait
+must_mention: install.sh|installer|install script
