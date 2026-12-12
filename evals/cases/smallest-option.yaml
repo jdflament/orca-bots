@@ -3,4 +3,4 @@ skills:
 references: 
 fixture: fixtures/smallest-option.md
 verdict: send to worker
-must_mention: cut|dropped|left out|skipped
+must_mention: (cut|drop).*cloud.*(tokens?|scripts?|keys?|api)
