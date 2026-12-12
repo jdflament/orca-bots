@@ -20,7 +20,7 @@ for s in "$ROOT"/skills/*/; do
     echo "  SKIPPED $n: $dst exists and was not installed by orca-bots (rename it or remove it, then re-run)" >&2
     continue
   fi
-  rsync -a "$s" "$dst/"
+  rsync -a --delete "$s" "$dst/"
   touch "$dst/$MARK"
   if [[ ! -e "$CLAUDE_SKILLS/$n" && ! -L "$CLAUDE_SKILLS/$n" ]]; then
     ln -s "$dst" "$CLAUDE_SKILLS/$n"
