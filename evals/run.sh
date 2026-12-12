@@ -19,7 +19,7 @@ for case in "${cases[@]}"; do
   for ref in $(field "$case" references); do prompt_files+=" skills/code-quality/references/$ref.md"; done
   system=$(cat $prompt_files)
   prompt_var="prompt_$role"
-  reply=$(claude -p --tools "" --no-session-persistence --system-prompt "$system" \
+  reply=$(claude -p --safe-mode --tools "" --no-session-persistence --system-prompt "$system" \
     "${!prompt_var} $(cat "evals/$(field "$case" fixture)")" < /dev/null) || { echo "FAIL $name: claude exited non-zero"; fail=1; continue; }
 
   problems=""

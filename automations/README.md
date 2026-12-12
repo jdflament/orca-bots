@@ -39,12 +39,12 @@ $ORCA automations watch-pr owner/repo#123 --bot "<coordinator name>" \
 
 ## Cleanup (daily)
 
-Closes settled worker terminals and removes merged worktrees, so the coordinator never does.
+Closes idle terminals and removes worktrees whose PR is merged or closed, never one with a live worker or uncommitted work. The prompt is `cleanup.md`, which `setup/install.sh` copies to `~/.config/orca-bots/automations/`.
 
 ```bash
 $ORCA automations create --name "Coordinator: cleanup" --bot "<coordinator name>" \
   --trigger "0 18 * * *" --runs-in new --results-to none \
-  --prompt "Close settled worker terminals and remove worktrees whose PR is merged or closed. Keep any with uncommitted work and list them." \
+  --prompt "Read ~/.config/orca-bots/automations/cleanup.md and do it." \
   --disabled --json
 ```
 

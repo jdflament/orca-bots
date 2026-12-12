@@ -48,7 +48,7 @@ Manually:
 
 ```bash
 git clone https://github.com/jdflament/orca-bots ~/orca-bots
-bash ~/orca-bots/setup/install.sh        # skills, OWNER.md, SOULs
+bash ~/orca-bots/setup/install.sh        # skills, OWNER.md, SOULs, automations
 $EDITOR ~/.config/orca-bots/OWNER.md
 bash ~/orca-bots/setup/create-bots.sh    # prints the reviewer offer (pass a display name): run it in the coordinator's chat
 bash ~/orca-bots/setup/install.sh        # again, once the reviewer bot exists
@@ -70,7 +70,7 @@ opencode2 for every bot and worker; Claude only while its tokens last. `node set
 | `skills/` | The skills above |
 | `.agents/skills` | Symlink to `skills/`, so tools that scan a project's own skills folder find them |
 | `templates/` | `OWNER.md` and an optional `AGENTS.md` marker block |
-| `automations/` | Optional Orca automations, all waking the coordinator |
+| `automations/` | Optional Orca automations, all waking the coordinator; `install.sh` copies the prompt files to `~/.config/orca-bots/automations/` |
 | `setup/` | Install, sync, bot offer, agent switch, validator (`python3 setup/validate.py`) |
 | `evals/` | Behaviour evals for skills and roles: run `evals/run.sh` with your own Claude Code login before merging a skill or role change |
 
